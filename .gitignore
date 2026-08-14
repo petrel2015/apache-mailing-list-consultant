@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project: keep input/ and output/ dirs but ignore their contents
+/input/*
+!/input/.gitkeep
+/output/*
+!/output/.gitkeep
+
+# Agent tooling state (not part of the project)
+.zcode/
+.gemini/

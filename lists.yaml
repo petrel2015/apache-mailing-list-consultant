@@ -1,0 +1,79 @@
+# lists.yaml — Apache mailing lists this skill knows about.
+#
+# Each project below tells the pipeline how to:
+#   - download: which list@domain to fetch from lists.apache.org
+#   - classify: which keyword marks a "Proposal" thread for that project
+#
+# The Pony Mail endpoint is universal: the same URL works for any Apache list,
+# only the `list` and `domain` fields change. Add your own projects by
+# appending entries under `projects:` — no code change needed.
+#
+# Fields:
+#   domain              Apache domain (used in the Pony Mail API URL)
+#   list                Mailing-list short name: "dev", "user", "commits", ...
+#   display_name        Human-friendly name used in the report
+#   proposal_keywords   Keywords (any case) that mark a Proposal thread.
+#                       Defaults to [] if omitted (no proposal bucketing).
+#   extra_filter_subjects  Optional extra subject tokens to drop as noise,
+#                          on top of the built-in unsubscribe/[VOTE]/empty rules.
+#
+# Find your list's exact list@domain at https://lists.apache.org/list.html .
+
+projects:
+  spark:
+    domain: spark.apache.org
+    list: dev
+    display_name: Apache Spark
+    proposal_keywords: [SPIP]
+
+  spark-user:
+    domain: spark.apache.org
+    list: user
+    display_name: Apache Spark User List
+    proposal_keywords: [SPIP]
+
+  kafka:
+    domain: kafka.apache.org
+    list: dev
+    display_name: Apache Kafka
+    proposal_keywords: [KIP]
+
+  kafka-users:
+    domain: kafka.apache.org
+    list: users
+    display_name: Apache Kafka Users List
+    proposal_keywords: [KIP]
+
+  flink:
+    domain: flink.apache.org
+    list: dev
+    display_name: Apache Flink
+    proposal_keywords: [FLIP]
+
+  hadoop:
+    domain: hadoop.apache.org
+    list: dev
+    display_name: Apache Hadoop
+    # Hadoop uses JIRA-numbered discussions (HADOOP-xxxxx) more than a
+    # single proposal acronym; "HADOOP" catches the dev-thread convention.
+    proposal_keywords: [HADOOP]
+
+  iceberg:
+    domain: iceberg.apache.org
+    list: dev
+    display_name: Apache Iceberg
+    proposal_keywords: [Iceberg Spec]
+
+  hudi:
+    domain: hudi.apache.org
+    list: dev
+    display_name: Apache Hudi
+    proposal_keywords: [HUDI]
+
+  # --- Template for adding your own project -------------------------------
+  # myproject:
+  #   domain: myproject.apache.org
+  #   list: dev
+  #   display_name: Apache MyProject
+  #   proposal_keywords: [MYPROJ]
+  #   extra_filter_subjects: [some-noise-token]
